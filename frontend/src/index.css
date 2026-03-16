@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 8%;
+    --foreground: 210 20% 98%;
+
+    --card: 220 33% 11%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 220 33% 11%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 160 64% 40%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 220 26% 14%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 220 26% 14%;
+    --muted-foreground: 215 14% 63%;
+
+    --accent: 220 26% 14%;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 20% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 8%;
+
+    --emergency: 0 72% 51%;
+    --emergency-foreground: 210 20% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 160 64% 40%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 33% 11%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 160 64% 40%;
+    --sidebar-primary-foreground: 210 20% 98%;
+    --sidebar-accent: 220 26% 14%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 160 64% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-size: 16px;
+    min-height: 100dvh;
+  }
+}
+
+@layer components {
+  .emergency-gradient {
+    background: linear-gradient(135deg, hsl(0 72% 51%) 0%, hsl(0 72% 40%) 100%);
+  }
+
+  .primary-gradient {
+    background: linear-gradient(135deg, hsl(160 64% 40%) 0%, hsl(160 64% 30%) 100%);
+  }
+
+  .card-surface {
+    @apply bg-card border border-border rounded-xl;
+  }
+
+  .glass-surface {
+    background: hsl(220 33% 11% / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(217 33% 17% / 0.5);
+  }
+
+  /* Mic ripple animation */
+  @keyframes ripple {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    100% {
+      transform: scale(2.5);
+      opacity: 0;
+    }
+  }
+
+  .mic-ripple {
+    animation: ripple 1.5s ease-out infinite;
+  }
+
+  .mic-ripple-delay {
+    animation: ripple 1.5s ease-out infinite 0.5s;
+  }
+
+  /* Waveform bounce */
+  @keyframes waveform-bounce {
+    0%, 100% { transform: scaleY(0.3); }
+    50% { transform: scaleY(1); }
+  }
+
+  .waveform-bar {
+    animation: waveform-bounce 0.8s ease-in-out infinite;
+  }
+
+  /* Checkmark draw */
+  @keyframes checkmark-draw {
+    0% { stroke-dashoffset: 50; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  .checkmark-animate {
+    stroke-dasharray: 50;
+    animation: checkmark-draw 0.6s ease-out forwards;
+  }
+
+  /* Pulsing dot for map */
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(3); opacity: 0; }
+  }
+
+  .pulse-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: hsl(0 72% 51% / 0.4);
+    animation: pulse-ring 2s ease-out infinite;
+  }
+}

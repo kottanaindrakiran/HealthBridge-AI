@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+supabase
+boto3
+python-multipart
+httpx
+redis
+twilio
+python-dotenv
+websockets
+psycopg2-binary
