@@ -1,7 +1,5 @@
 # HealthBridge AI 🏥
 
-
-
 **HealthBridge AI** is a real-time AI healthcare triage platform designed to help rural communities access medical guidance quickly.
 
 The system uses **voice interaction, multimodal analysis, and medical reasoning** powered by Amazon Nova foundation models to assess symptoms and guide patients to the nearest healthcare facility.
